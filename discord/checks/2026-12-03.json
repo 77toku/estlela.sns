@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-12-03T07:06:24+09:00",
+  "cutoff_jst": "2026-12-03T07:00:00+09:00",
+  "status": "error",
+  "release_ids": ["estlela-v155"],
+  "evidence": {
+    "comparison_baseline": {
+      "release_id": "estlela-v148",
+      "public_version": 148,
+      "source_versions": [143, 144, 145, 146, 147, 148],
+      "sent_content_hash": "0a7d96d54eb4b49c63515b0fb644a3d0196458f9306fa6c14941fd2defe44a1c",
+      "discord_message_id": "1567303465577742377"
+    },
+    "public_state": {
+      "latest_saved_version": 155,
+      "latest_public_version": 155,
+      "deployment_id": "appgdep_6b102cf01bc881919b807bace8f848cb",
+      "source_commit": "a99898f942d74d21899780bbb8eaad6edefa8d70",
+      "source_fingerprint": "6cf61ef681c84b2e4f31af1903dcf6aeea490784e4d134b2a281ac46c8663f64",
+      "deployment_status": "succeeded",
+      "deployment_updated_at": "2026-12-02T14:36:46.746104+00:00",
+      "production_url": "https://estlela-business-support.honotoku.chatgpt.site/",
+      "production_screen": "公開ホームでWEALMAX BASIC第3期の募集案内とセミナーコード入力方法への導線を確認。セミナーガイドでアーカイブ動画からコードを確認する4手順、48秒動画、入力・参加認証の6手順を確認。専用999999のpreview=1クーポンLPで製品画像、1,000円OFF案内、公式サイトへの内部導線を確認したが、TESTONLYは利用可能クーポンとして表示されないためクーポン利用可否の成功根拠にはしていない。"
+    },
+    "cutoff_review": {
+      "previous_cutoff_jst": "2026-12-02T07:00:00+09:00",
+      "current_cutoff_jst": "2026-12-03T07:00:00+09:00",
+      "new_saved_versions": [151, 152, 153, 154, 155],
+      "new_successful_deployments": [
+        {"public_version": 151, "deployment_id": "appgdep_6b0f80e898188191a947a3097e1d02ec", "source_commit": "8c822c02afceb561a660f6a6b4a38be6128309f2", "source_fingerprint": "c237a730636ec2c130864f18d24cc6fbe6664008db3435a59f0d4e721e667ec5", "published_at": "2026-12-02T11:22:47.222319+09:00"},
+        {"public_version": 152, "deployment_id": "appgdep_6b0f86a14c848191bd73a0abc93b2152", "source_commit": "1d541234db957ab3579f7243cf749e8e97547728", "source_fingerprint": "07d2d762a731e5dd2d5bee8216a6ea55ec18b1e04a90183d9a21576f5491fd44", "published_at": "2026-12-02T11:47:11.184351+09:00"},
+        {"public_version": 153, "deployment_id": "appgdep_6b0fbcb3bc508191aecf986ccedd04c5", "source_commit": "b235df5203aefeb77805b95b96cb3540da0bc1b3", "source_fingerprint": "c8fa7c1606f59a18c0e87bc338ef4253d94bd69eecfff8317bbd9185974abe73", "published_at": "2026-12-02T15:37:56.370125+09:00"},
+        {"public_version": 154, "deployment_id": "appgdep_6b100a8f9798819186effcd25d2e8089", "source_commit": "6ca4b9d6a2539eeda65a97c97b631298087d8855", "source_fingerprint": "f72558c5cae1533aee3a3b7e17f3355e5750605ecbefe91f3094d3f42e3694be", "published_at": "2026-12-02T21:10:09.798039+09:00"},
+        {"public_version": 155, "deployment_id": "appgdep_6b102cf01bc881919b807bace8f848cb", "source_commit": "a99898f942d74d21899780bbb8eaad6edefa8d70", "source_fingerprint": "6cf61ef681c84b2e4f31af1903dcf6aeea490784e4d134b2a281ac46c8663f64", "published_at": "2026-12-02T23:36:46.746104+09:00"}
+      ],
+      "carried_forward_release_ids": ["estlela-v149", "estlela-v150"]
+    },
+    "unannounced_public_changes": [
+      {
+        "source_versions": [149, 150],
+        "type": "新機能",
+        "title": "インナーケア案内",
+        "summary": "4製品の違い・選び方・相談先をまとめたインナーケアLP、共有導線、製品ガイド画像を追加"
+      },
+      {
+        "source_versions": [151, 154, 155],
+        "type": "新機能",
+        "title": "セミナーコード案内",
+        "summary": "アーカイブ動画でコードを確認し、画面と48秒動画で入力・参加認証まで進めるガイドを追加・改善"
+      },
+      {
+        "source_versions": [152, 153],
+        "type": "新機能",
+        "title": "登録・買い物案内",
+        "summary": "WEALMAX BASIC第3期の募集案内への公開導線と、紹介IDを保持するクーポン付き製品LPを追加"
+      }
+    ],
+    "verification_gate": {
+      "status": "blocked",
+      "reason": "mainのverification_requirementsは既存の5・9・10項目だけで、インナーケアLP、セミナーコードガイド、募集案内導線、クーポン付き製品LPを確認する専用項目がない。専用ID999999による原稿全体と公開155版に一致する真正の成功artifactを取得できない。",
+      "required_action": "mainの検証契約とverify_production.pyへ公開149〜155版の対象機能を安全に確認するチェックを追加し、専用ID999999、preview=1、送信・登録を伴わない操作で公開155版の本番検証を成功させる",
+      "verification_run": null,
+      "verification_artifact": null
+    },
+    "previous_day_health": {
+      "check_path": "discord/checks/2026-12-02.json",
+      "check_status": "error",
+      "publisher_runs": [
+        {"run_id": 46755714831, "event": "push", "conclusion": "failure", "failure_step": "Check morning generator result"},
+        {"run_id": 46932364041, "event": "schedule", "conclusion": "failure", "failure_step": "Check morning generator result"},
+        {"run_id": 46934887765, "event": "schedule", "conclusion": "failure", "failure_step": "Check morning generator result"}
+      ],
+      "queue_and_publish_steps": "all succeeded; Validated queue: 0 pending; No unsent ESTLELA updates found.",
+      "open_failure_issues": [
+        {"number": 10, "title": "[ESTLELA] Daily update needs attention", "state": "open", "latest_run_id": 46934887765}
+      ]
+    },
+    "delivery_reconciliation": {
+      "outbox_count": 20,
+      "sent_count": 20,
+      "attempt_count": 12,
+      "unresolved_attempts": [],
+      "orphan_attempts": [],
+      "unsent_outbox": [],
+      "sent_without_outbox": [],
+      "queue_check": "Validated queue: 0 pending",
+      "candidate_paths_created": [],
+      "outbox_paths_created": [],
+      "verification_paths_created": [],
+      "discord_posted": false
+    },
+    "result": "前回締切後から今回締切前に公開151〜155版の成功deploymentを確認し、公開149〜155版に未告知変更がある。しかしmainの自動本番検証が新しい対象機能に未対応で、未検証変更を飛ばせないためerror。比較基準はv148を維持し、候補、outbox、verification、Discord本文・画像・投稿は作成していない。"
+  }
+}
