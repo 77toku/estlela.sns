@@ -8,6 +8,7 @@ SITE = 'https://estlela-business-support.honotoku.chatgpt.site'
 CHECKS = ('unauthenticated-denied', 'individual-menu', 'monthly-read', 'monthly-write-restore', 'source-stable')
 EXTENDED_CHECKS = CHECKS + ('public-referral', 'cream-lp', 'video-id-entry', 'notification-not-ready')
 TREATMENT_CHECKS = EXTENDED_CHECKS + ('treatment-lp',)
+RELEASE_155_CHECKS = TREATMENT_CHECKS + ('inner-care-lp', 'seminar-code-guide', 'basic-recruitment-link', 'coupon-simple-lp')
 
 
 def payload_hash(payload):
@@ -35,7 +36,7 @@ def validate_target(payload):
         raise ValueError('Target must be the latest included public version')
     if payload.get('release_id') != f'estlela-v{latest}':
         raise ValueError('Release ID must match the verified public version')
-    if payload.get('verification_requirements') not in (list(CHECKS), list(EXTENDED_CHECKS), list(TREATMENT_CHECKS)):
+    if payload.get('verification_requirements') not in (list(CHECKS), list(EXTENDED_CHECKS), list(TREATMENT_CHECKS), list(RELEASE_155_CHECKS)):
         raise ValueError('Unsupported production verification profile')
     return target
 

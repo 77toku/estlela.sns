@@ -12,7 +12,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit, urljoin
-from verification import SITE, CHECKS, EXTENDED_CHECKS, TREATMENT_CHECKS, payload_hash, validate_target
+from verification import SITE, CHECKS, EXTENDED_CHECKS, TREATMENT_CHECKS, RELEASE_155_CHECKS, payload_hash, validate_target
 from render_update import validate_payload
 
 
@@ -49,12 +49,18 @@ def allowed_public_request(url, method, headers, member):
         return query in ({}, {'ref': [member]})
     if parsed.path == '/lp-share':
         return (query.get('ref') == [member] and not set(query) - {'ref', 'coupon', 'product'} and
-                query.get('product', ['anoa-advance-cream'])[0] in ('anoa-advance-cream', 'anoa-ultima-treatment') and
+                query.get('product', ['anoa-advance-cream'])[0] in ('anoa-advance-cream', 'anoa-ultima-treatment', 'inner-care-program', 'coupon-simple') and
                 query.get('coupon', ['TESTONLY']) == ['TESTONLY'])
     if parsed.path in ('/go/anoa-advance-cream', '/lp/anoa-advance-cream',
-                       '/go/anoa-ultima-treatment', '/lp/anoa-ultima-treatment'):
+                       '/go/anoa-ultima-treatment', '/lp/anoa-ultima-treatment',
+                       '/go/inner-care-program', '/lp/inner-care-program',
+                       '/go/coupon-simple', '/lp/coupon-simple'):
         return (query.get('id') == [member] and query.get('preview') == ['1'] and
                 not set(query) - {'id', 'preview', 'coupon'} and query.get('coupon', ['TESTONLY']) == ['TESTONLY'])
+    if parsed.path == '/seminar-code-guide':
+        return not query
+    if parsed.path.startswith('/guide-assets/seminar-code-guide/'):
+        return query in ({}, {'v': ['archive-4']}, {'v': ['search-arrows-3']}, {'v': ['standalone-2']}) and '..' not in parsed.path.split('/')
     if parsed.path == '/lp-assets/anoa-ultima-treatment/app.js':
         return query == {'v': ['single-coupon-20261103']}
     if parsed.path == '/lp-assets/anoa-ultima-treatment/style.css':
@@ -175,6 +181,92 @@ async def verify_public_surfaces(page, api, member, checks, treatment=False, pro
     checks['video-id-entry'] = True
 
 
+
+async def verify_release_155(page, api, member, checks, progress):
+    # Each official redirect is inspected without following it outside the site.
+    async def redirect(href, slug, target, expected):
+        url = urljoin(SITE, href or '')
+        parsed = urlsplit(url)
+        query = {'id': [member], 'preview': ['1']}
+        if target:
+            query['target'] = [target]
+        if (parsed.scheme != 'https' or parsed.netloc != urlsplit(SITE).netloc or
+                parsed.path != '/official/' + slug or parse_qs(parsed.query) != query):
+            raise VerificationStopped('release155_referral_mismatch')
+        response = await api.get(url, max_redirects=0)
+        if response.status not in (302, 303, 307, 308) or response.headers.get('location') != expected:
+            raise VerificationStopped('release155_redirect_mismatch')
+
+    async def image_loaded(selector):
+        image = page.locator(selector).first
+        await image.scroll_into_view_if_needed()
+        await page.wait_for_function('(selector) => {const i=document.querySelector(selector); return i && i.complete && i.naturalWidth > 0}', arg=selector)
+
+    for slug in ('inner-care-program', 'coupon-simple'):
+        progress['stage'] = slug + '-share'
+        await page.goto(SITE + '/lp-share?' + urlencode({'ref': member, 'product': slug}), wait_until='networkidle')
+        preview = page.get_by_role('link', name='商品LPを別画面で開く', exact=True)
+        await preview.wait_for(state='visible')
+        url = urljoin(SITE, await preview.get_attribute('href'))
+        if not allowed_public_request(url, 'GET', {}, member) or urlsplit(url).path not in ('/go/' + slug, '/lp/' + slug):
+            raise VerificationStopped('release155_preview_mismatch')
+        progress['stage'] = slug
+        await page.goto(url, wait_until='networkidle')
+        if slug == 'inner-care-program':
+            await page.get_by_role('heading', level=1, name='エステレラ インナーケアプログラム｜健やかな菌活習慣', exact=True).wait_for(state='attached')
+            if await page.locator('link[rel="canonical"]').get_attribute('href') != SITE + '/lp/' + slug:
+                raise VerificationStopped('inner_canonical_mismatch')
+            data = json.loads(await page.locator('#inner-context').text_content())
+            if data.get('id') != member:
+                raise VerificationStopped('inner_id_mismatch')
+            await image_loaded('img[src="/lp-assets/inner-care-program/hero.webp"]')
+            await image_loaded('.product-guide-visual')
+            for target, expected in (('register', 'https://member.estlela.jp/U' + member), ('shop', 'https://estlela.jp/products/2120?rc=U' + member)):
+                link = page.locator('#configured-actions a[href*="target=' + target + '"]')
+                await link.scroll_into_view_if_needed()
+                if not await link.is_visible():
+                    raise VerificationStopped('inner_action_hidden')
+                await redirect(await link.get_attribute('href'), slug, target, expected)
+            if await page.locator('.product-overview').count() != 4:
+                raise VerificationStopped('inner_products_mismatch')
+            checks['inner-care-lp'] = True
+        else:
+            await page.get_by_role('heading', name='1,000円OFFクーポン', exact=True).wait_for(state='visible')
+            data = json.loads(await page.locator('#simple-coupon-context').text_content())
+            if data.get('coupon') != 'TESTONLY':
+                raise VerificationStopped('coupon_test_context_mismatch')
+            await image_loaded('.product-lotion img')
+            # Copy only the synthetic test value; do not navigate to the shop.
+            await page.context.grant_permissions(['clipboard-read', 'clipboard-write'], origin=SITE)
+            await page.locator('.copy-button[data-continue]').first.click()
+            await page.locator('#shop-link').wait_for(state='visible')
+            if await page.evaluate('navigator.clipboard.readText()') != 'TESTONLY':
+                raise VerificationStopped('coupon_copy_mismatch')
+            await redirect(await page.locator('#shop-link').get_attribute('href'), slug, None, 'https://estlela.jp/U' + member + '/')
+            checks['coupon-simple-lp'] = True
+
+    progress['stage'] = 'release155-home-links'
+    await page.goto(SITE + '/', wait_until='networkidle')
+    basic = page.locator('a.basic-recruitment-shortcut')
+    if not await basic.is_visible() or await basic.get_attribute('href') != 'https://wellmax-basic-3-guide.honotoku.chatgpt.site':
+        raise VerificationStopped('basic_link_mismatch')
+    if await basic.locator('time').get_attribute('datetime') != '2027-03-10':
+        raise VerificationStopped('basic_expiry_mismatch')
+    checks['basic-recruitment-link'] = True
+    progress['stage'] = 'seminar-code-guide'
+    await page.locator('a.seminar-code-shortcut').click()
+    await page.get_by_role('heading', level=1, name='セミナーコードの入力方法').wait_for(state='visible')
+    if '見逃し配信' not in await page.locator('#find-code').inner_text() or await page.locator('.screen-button').count() != 6:
+        raise VerificationStopped('seminar_steps_mismatch')
+    await image_loaded('img[src*="step-4.webp"]')
+    video = page.locator('#guideVideo')
+    await video.scroll_into_view_if_needed()
+    await page.wait_for_function('document.querySelector("#guideVideo").readyState >= 1')
+    if not await video.evaluate('(v) => v.paused && v.duration >= 47 && v.duration <= 49'):
+        raise VerificationStopped('seminar_video_mismatch')
+    checks['seminar-code-guide'] = True
+
+
 def credentials(raw):
     try:
         url = urlsplit(raw)
@@ -253,8 +345,8 @@ async def run_browser(payload, raw_url):
     member, token = credentials(raw_url)
     target = validate_target(payload)
     profile = payload['verification_requirements']
-    extended = profile in (list(EXTENDED_CHECKS), list(TREATMENT_CHECKS))
-    treatment = profile == list(TREATMENT_CHECKS)
+    extended = profile in (list(EXTENDED_CHECKS), list(TREATMENT_CHECKS), list(RELEASE_155_CHECKS))
+    treatment = profile in (list(TREATMENT_CHECKS), list(RELEASE_155_CHECKS))
     checks = {}
     progress = {'stage': 'browser-start'}
     async with async_playwright() as playwright:
@@ -357,6 +449,8 @@ async def run_browser(payload, raw_url):
                 raise VerificationStopped('monthly_persistence_failed')
             if extended:
                 await verify_public_surfaces(page, api, member, checks, treatment, progress)
+            if profile == list(RELEASE_155_CHECKS):
+                await verify_release_155(page, api, member, checks, progress)
             if blocked:
                 raise VerificationStopped('unexpected_network_request_blocked:' + ','.join(sorted(set(blocked))))
         except VerificationStopped:

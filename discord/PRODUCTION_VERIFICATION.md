@@ -133,3 +133,7 @@ python discord/publish_updates.py --check-only
 既存の配信記録と送信結果不明時の停止も確認する。
 
 
+
+## 公開149〜155版
+
+RELEASE_155_CHECKSは既存10項目にinner-care-lp、seminar-code-guide、basic-recruitment-link、coupon-simple-lpを追加する。専用ID・preview=1・外部リダイレクト未追跡を維持。製品ガイド画像、コード確認手順と未再生の48秒動画メタデータ、募集ページへの公開リンク、TESTONLYのコピーと紹介ID保持を確認する。募集先での申込・動画再生は行わない。
