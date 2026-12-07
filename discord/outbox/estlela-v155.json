@@ -1,0 +1,55 @@
+{
+  "release_id": "estlela-v155",
+  "date": "2026.12.08",
+  "headline": "商品紹介・参加ガイドを追加",
+  "changes": [
+    {
+      "type": "新機能",
+      "title": "インナーケア案内",
+      "benefit": "4製品の違いと登録・相談の流れをまとめました。"
+    },
+    {
+      "type": "新機能",
+      "title": "セミナーコード案内",
+      "benefit": "コードの確認から入力まで、画面と48秒動画で確認できます。"
+    },
+    {
+      "type": "新機能",
+      "title": "募集・クーポン案内",
+      "benefit": "第3期募集への入口と、紹介IDを保持するクーポン案内LPを追加。"
+    }
+  ],
+  "message": "【エステレラ サポート更新】\n・インナーケア：4製品の違いと、登録・相談の流れを1ページに。製品ガイド画像も確認できます。\n・セミナーコード：見逃し配信でコードを確認し、入力・参加認証までを矢印付き画面と48秒動画で案内。\n・ベーシック第3期の募集案内への入口と、クーポン案内から公式サイトへ進める共有LPを追加しました。\n商品紹介メニューから、ご自身の紹介IDを保ったリンクをご利用ください。\nhttps://estlela-business-support.honotoku.chatgpt.site",
+  "site_url": "https://estlela-business-support.honotoku.chatgpt.site",
+  "source_versions": [
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155
+  ],
+  "verification_target": {
+    "source_commit": "a99898f942d74d21899780bbb8eaad6edefa8d70",
+    "source_fingerprint": "6cf61ef681c84b2e4f31af1903dcf6aeea490784e4d134b2a281ac46c8663f64",
+    "deployment_id": "appgdep_6b102cf01bc881919b807bace8f848cb",
+    "public_version": 155
+  },
+  "verification_requirements": [
+    "unauthenticated-denied",
+    "individual-menu",
+    "monthly-read",
+    "monthly-write-restore",
+    "source-stable",
+    "public-referral",
+    "cream-lp",
+    "video-id-entry",
+    "notification-not-ready",
+    "treatment-lp",
+    "inner-care-lp",
+    "seminar-code-guide",
+    "basic-recruitment-link",
+    "coupon-simple-lp"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checks": {
+    "unauthenticated-denied": true,
+    "individual-menu": true,
+    "monthly-read": true,
+    "notification-not-ready": true,
+    "public-referral": true,
+    "cream-lp": true,
+    "treatment-lp": true,
+    "video-id-entry": true,
+    "inner-care-lp": true,
+    "coupon-simple-lp": true,
+    "basic-recruitment-link": true,
+    "seminar-code-guide": true,
+    "monthly-write-restore": true,
+    "source-stable": true
+  },
+  "payload_hash": "59cff39d5a11c4d4255a836b3b07754d07e4a20d3b8c008fe422c097566c9675",
+  "target": {
+    "source_commit": "a99898f942d74d21899780bbb8eaad6edefa8d70",
+    "source_fingerprint": "6cf61ef681c84b2e4f31af1903dcf6aeea490784e4d134b2a281ac46c8663f64",
+    "deployment_id": "appgdep_6b102cf01bc881919b807bace8f848cb",
+    "public_version": 155
+  },
+  "checked_at": "2026-12-07T22:24:11.130035+00:00"
+}
