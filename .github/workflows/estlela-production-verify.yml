@@ -68,7 +68,15 @@ jobs:
       - name: Install isolated verifier
         run: |
           python -m pip install 'Pillow>=11,<13' 'playwright>=1.50,<2'
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
+          # Hosted runners normally include Chromium libraries. Install OS
+          # dependencies only when a real browser launch detects they are missing.
+          python - <<'PYTEST' || python -m playwright install-deps chromium
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          PYTEST
       - name: Verify with the dedicated account through normal authentication
         env:
           ESTLELA_VERIFICATION_URL: ${{ secrets.ESTLELA_VERIFICATION_URL }}

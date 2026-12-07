@@ -233,15 +233,16 @@ async def verify_release_155(page, api, member, checks, progress):
         else:
             await page.get_by_role('heading', name='1,000円OFFクーポン', exact=True).wait_for(state='visible')
             data = json.loads(await page.locator('#simple-coupon-context').text_content())
-            if data.get('coupon') != 'TESTONLY':
+            # The provisioned TESTONLY value is not a valid eight-character
+            # coupon. Production correctly suppresses it; never substitute a
+            # real member or mutate account settings to make this check pass.
+            if data.get('coupon') != '':
                 raise VerificationStopped('coupon_test_context_mismatch')
             await image_loaded('.product-lotion img')
-            # Copy only the synthetic test value; do not navigate to the shop.
-            await page.context.grant_permissions(['clipboard-read', 'clipboard-write'], origin=SITE)
-            await page.locator('.copy-button[data-continue]').first.click()
+            if not await page.locator('.copy-button').first.is_disabled():
+                raise VerificationStopped('invalid_coupon_copy_enabled')
+            await page.locator('#next-card').click()
             await page.locator('#shop-link').wait_for(state='visible')
-            if await page.evaluate('navigator.clipboard.readText()') != 'TESTONLY':
-                raise VerificationStopped('coupon_copy_mismatch')
             await redirect(await page.locator('#shop-link').get_attribute('href'), slug, None, 'https://estlela.jp/U' + member + '/')
             checks['coupon-simple-lp'] = True
 
