@@ -256,10 +256,12 @@ async def verify_release_155(page, api, member, checks, progress):
     checks['basic-recruitment-link'] = True
     progress['stage'] = 'seminar-code-guide'
     await page.locator('a.seminar-code-shortcut').click()
-    await page.get_by_role('heading', level=1, name='セミナーコードの入力方法').wait_for(state='visible')
+    await page.get_by_role('heading', level=1, name=re.compile(r'セミナーコードの\s*入力方法')).wait_for(state='visible')
     if '見逃し配信' not in await page.locator('#find-code').inner_text() or await page.locator('.screen-button').count() != 6:
         raise VerificationStopped('seminar_steps_mismatch')
+    progress['stage'] = 'seminar-guide-image'
     await image_loaded('img[src*="step-4.webp"]')
+    progress['stage'] = 'seminar-video-metadata'
     video = page.locator('#guideVideo')
     await video.scroll_into_view_if_needed()
     await page.wait_for_function('document.querySelector("#guideVideo").readyState >= 1')
