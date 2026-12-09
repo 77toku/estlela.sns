@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-12-10T07:00:09+09:00",
+  "cutoff_jst": "2026-12-10T07:00:00+09:00",
+  "status": "no_update",
+  "release_ids": [],
+  "evidence": {
+    "comparison_baseline": {
+      "release_id": "estlela-v155",
+      "public_version": 155,
+      "source_versions": [149, 150, 151, 152, 153, 154, 155],
+      "sent_content_hash": "59cff39d5a11c4d4255a836b3b07754d07e4a20d3b8c008fe422c097566c9675",
+      "discord_message_id": "1579625546831372380",
+      "sent_at": "2026-12-07T22:27:59.662481+00:00"
+    },
+    "public_state": {
+      "latest_saved_version": 155,
+      "latest_public_version": 155,
+      "deployment_id": "appgdep_6b102cf01bc881919b807bace8f848cb",
+      "source_commit": "a99898f942d74d21899780bbb8eaad6edefa8d70",
+      "source_fingerprint": "6cf61ef681c84b2e4f31af1903dcf6aeea490784e4d134b2a281ac46c8663f64",
+      "archive_content_hash": "sha256:1f34af96bca719f6772e711082645c02b76f4408481cf303eeb1806102bb26ae",
+      "deployment_status": "succeeded",
+      "deployment_updated_at": "2026-12-02T14:36:46.746104+00:00",
+      "production_url": "https://estlela-business-support.honotoku.chatgpt.site/",
+      "production_screen": "公開トップ画面を直接確認。登録・製品・活動ガイド、WEALMAX BASIC第3期、セミナーコード入力方法の公開導線が表示され、配信済みv155の内容と整合した。"
+    },
+    "cutoff_review": {
+      "previous_cutoff_jst": "2026-12-09T07:00:00+09:00",
+      "current_cutoff_jst": "2026-12-10T07:00:00+09:00",
+      "new_saved_versions": [],
+      "new_successful_deployments": [],
+      "unannounced_public_changes": []
+    },
+    "previous_day_health": {
+      "check_path": "discord/checks/2026-12-09.json",
+      "check_status": "no_update",
+      "publisher_runs": [
+        {
+          "run_id": 48171585484,
+          "event": "push",
+          "conclusion": "success",
+          "head_sha": "42dfab930c45f41a08f4f27afae86f674334c709"
+        },
+        {
+          "run_id": 48243095055,
+          "event": "schedule",
+          "conclusion": "success",
+          "created_at": "2026-12-09T06:21:25+00:00",
+          "head_sha": "42dfab930c45f41a08f4f27afae86f674334c709"
+        },
+        {
+          "run_id": 48249959309,
+          "event": "schedule",
+          "conclusion": "success",
+          "created_at": "2026-12-09T07:11:57+00:00",
+          "head_sha": "42dfab930c45f41a08f4f27afae86f674334c709"
+        }
+      ],
+      "queue_publish_health_steps": "all succeeded",
+      "open_failure_issue": {
+        "number": 10,
+        "state": "open",
+        "latest_failure_run_id": 47934535945,
+        "assessment": "履歴上の古いhealth判定失敗を指す。12/09のpush・定期publisherはすべて成功し、未解決attemptや配信障害はない。"
+      }
+    },
+    "delivery_reconciliation": {
+      "repository_head": "42dfab930c45f41a08f4f27afae86f674334c709",
+      "tests": "26 passed",
+      "outbox_count": 21,
+      "sent_count": 21,
+      "attempt_count": 13,
+      "unresolved_attempts": [],
+      "orphan_attempts": [],
+      "unsent_outbox": [],
+      "sent_without_outbox": [],
+      "queue_check": "Validated queue: 0 pending",
+      "candidate_paths_created": [],
+      "outbox_paths_created": [],
+      "verification_paths_created": [],
+      "discord_posted": false
+    },
+    "result": "前回締切後から今回締切までに新しい保存版・公開成功・未告知変更はない。v155が引き続き本番公開中で配信済み基準と一致。候補、outbox、verification、Discord本文・画像・投稿は作成していない。"
+  }
+}
+
