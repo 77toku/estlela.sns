@@ -1,0 +1,102 @@
+{
+  "checked_at": "2027-01-02T07:01:09+09:00",
+  "cutoff_jst": "2027-01-02T07:00:00+09:00",
+  "status": "no_update",
+  "release_ids": [],
+  "evidence": {
+    "comparison_baseline": {
+      "release_id": "estlela-v155",
+      "public_version": 155,
+      "source_versions": [
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155
+      ],
+      "sent_content_hash": "59cff39d5a11c4d4255a836b3b07754d07e4a20d3b8c008fe422c097566c9675",
+      "discord_message_id": "1579625546831372380",
+      "sent_at": "2026-12-07T22:27:59.662481+00:00",
+      "publisher_run_id": "47933871296"
+    },
+    "public_state": {
+      "latest_saved_version": 155,
+      "latest_public_version": 155,
+      "deployment_id": "appgdep_6b102cf01bc881919b807bace8f848cb",
+      "deployment_status": "succeeded",
+      "deployment_updated_at": "2026-12-02T14:36:46.746104+00:00",
+      "source_commit": "a99898f942d74d21899780bbb8eaad6edefa8d70",
+      "source_fingerprint": "6cf61ef681c84b2e4f31af1903dcf6aeea490784e4d134b2a281ac46c8663f64",
+      "archive_content_hash": "sha256:1f34af96bca719f6772e711082645c02b76f4408481cf303eeb1806102bb26ae",
+      "production_url": "https://estlela-business-support.honotoku.chatgpt.site",
+      "production_screen": "公開トップの9枠メニュー、第3期募集案内、セミナーコード入力ガイドを確認。公開ソースとアーカイブは配信済み155版の公開根拠と同一。"
+    },
+    "cutoff_review": {
+      "previous_cutoff_jst": "2027-01-01T07:00:00+09:00",
+      "current_cutoff_jst": "2027-01-02T07:00:00+09:00",
+      "new_saved_versions": [],
+      "new_successful_deployments": [],
+      "unannounced_public_changes": []
+    },
+    "previous_day_health": {
+      "check_path": "discord/checks/2027-01-01.json",
+      "check_status": "no_update",
+      "publisher_runs": [
+        {
+          "run_id": 53045535242,
+          "event": "push",
+          "head_sha": "e54f36b61b902bea8c9487eb2b0a7c5c341e33bd",
+          "conclusion": "success"
+        },
+        {
+          "run_id": 53081070339,
+          "event": "schedule",
+          "head_sha": "e54f36b61b902bea8c9487eb2b0a7c5c341e33bd",
+          "conclusion": "success"
+        },
+        {
+          "run_id": 53075249764,
+          "event": "schedule",
+          "head_sha": "e54f36b61b902bea8c9487eb2b0a7c5c341e33bd",
+          "conclusion": "success"
+        }
+      ],
+      "open_failure_issue": {
+        "number": 10,
+        "state": "open",
+        "latest_failure_run_id": 47934535945,
+        "assessment": "過去の失敗記録。前日の記録pushと定期publisher2件は正常終了。未解決の送信試行なし。"
+      }
+    },
+    "delivery_reconciliation": {
+      "repository_head": "e54f36b61b902bea8c9487eb2b0a7c5c341e33bd",
+      "files_checked": 55,
+      "outbox_count": 21,
+      "sent_count": 21,
+      "attempt_count": 13,
+      "canonical_receipts_checked": 21,
+      "source_versions_checked": 85,
+      "unresolved_attempts": [],
+      "orphan_attempts": [],
+      "unsent_outbox": [],
+      "sent_without_outbox": [],
+      "duplicate_announcements": [],
+      "overlapping_source_versions": [],
+      "anomalies": [],
+      "tree_shas": {
+        "outbox": "284e575516d6d097e04ac9002065fbe068630e63",
+        "sent": "e00b66290d620c482380186678abf07d1f581e12",
+        "attempts": "58e877d4f96ebfb5c366ad292a309a5b73b3363c",
+        "candidates": "75edcd8cb49f0887649f0870a624ce05b58c220d",
+        "verifications": "56adebf59d99d9264c65e4f9443b007c05b0ef4e"
+      },
+      "discord_posted": false
+    },
+    "verification_run": null,
+    "verification_artifact": null,
+    "queue_commit": null,
+    "result": "前回締切から1月2日07:00までの未告知の本番公開変更は0件。"
+  }
+}
